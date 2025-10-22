@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Uttam Task Manager — Standalone Preview</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    const { useState } = React;
+    function uid(){ return Math.random().toString(36).slice(2,9) }
+    const STYLE = `
+      body{margin:0;background:#0f172a;color:#e5e7eb;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial,sans-serif}
+      .wrap{max-width: 900px; margin: 32px auto; padding: 0 20px}
+      .glass{background:#111827cc;border:1px solid #1f2937;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+      header.glass{display:flex;align-items:center;justify-content:space-between;padding:16px 18px}
+      .badge{font-size:12px;color:#94a3b8;background:#0b1222;border:1px solid #1e293b;padding:4px 8px;border-radius:999px}
+      .grid-add{display:grid;grid-template-columns:1.4fr 2fr auto;gap:10px;padding:12px;margin:16px 0}
+      .input{width:100%;color:#e5e7eb;background:#0b1222;border:1px solid #1e293b;border-radius:10px;padding:10px 12px}
+      .btn{border:none;border-radius:10px;padding:10px 14px;cursor:pointer}
+      .btn-primary{background:linear-gradient(180deg,#22c55e,#16a34a);color:#04140b;font-weight:700}
+      .list{display:flex;flex-direction:column;gap:14px}
+      .card{padding:14px}
+      .title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+      .hr{height:1px;background:#0f1a2a;border:none;margin:10px 0}
+      .muted{color:#94a3b8}
+      .chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#0b1222;border:1px solid #1e293b}
+    `;
+    function App(){
+      const [tasks, setTasks] = useState([{ id: uid(), title:'Standalone demo', description:'No backend, for screenshots', status:'open', comments:[] }]);
+      const [title, setTitle] = useState('');
+      const [description, setDescription] = useState('');
+      return React.createElement(React.Fragment, null,
+        React.createElement('style', null, STYLE),
+        React.createElement('div', {className:'wrap'},
+          React.createElement('header', {className:'glass'},
+            React.createElement('h1', null, 'Uttam Task Manager'),
+            React.createElement('span', {className:'badge'}, 'Standalone Preview')
+          ),
+          React.createElement('section', {className:'glass grid-add'},
+            React.createElement('input', {className:'input', value:title, onChange:e=>setTitle(e.target.value), placeholder:'Task title'}),
+            React.createElement('input', {className:'input', value:description, onChange:e=>setDescription(e.target.value), placeholder:'Description'}),
+            React.createElement('button', {className:'btn btn-primary', onClick:()=>{ if(!title.trim()) return; setTasks([{id:uid(), title, description, status:'open', comments:[]}, ...tasks]); setTitle(''); setDescription(''); }}, 'Add')
+          ),
+          React.createElement('div', {className:'list'},
+            tasks.map(t => React.createElement('div', {key:t.id, className:'glass card'},
+              React.createElement('div', {className:'title'},
+                React.createElement('div', null,
+                  React.createElement('h3', null, t.title, ' ', React.createElement('span', {className:'chip'}, t.status)),
+                  t.description && React.createElement('div', {className:'muted', style:{marginTop:4}}, t.description)
+                ),
+                React.createElement('div', null, React.createElement('span', {className:'muted'}, '— preview only —'))
+              ),
+              React.createElement('hr', {className:'hr'}),
+              React.createElement('div', {className:'muted'}, 'Comments would appear here when wired to backend')
+            ))
+          )
+        )
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+</html>
